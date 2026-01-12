@@ -1,6 +1,6 @@
 # YC AI PM Assistant
 
-A Chrome extension that helps you apply to PM jobs on Y Combinator's Work at a Startup (workatastartup.com) by auto-researching companies and generating tailored cover letters.
+A Chrome extension that helps you apply to jobs on Y Combinator's Work at a Startup (workatastartup.com) by auto-researching companies and generating tailored cover letters.
 
 Built in ~3 hours using Claude Code as a pair programmer.
 
