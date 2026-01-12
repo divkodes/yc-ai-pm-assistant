@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "YC AI PM Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered assistant for applying to PM jobs on Y Combinator's Work at a Startup",
+
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg"
+    },
+    "default_title": "YC AI PM Assistant"
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://workatastartup.com/*",
+        "https://www.workatastartup.com/*"
+      ],
+      "js": ["src/content/content-script.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "options_page": "options.html",
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "https://workatastartup.com/*",
+    "https://www.workatastartup.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}
